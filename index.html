@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard | Material UI Style</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts & Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="search-container">
+                <div class="search-bar">
+                    <span class="material-icons search-icon">search</span>
+                    <input type="text" id="city-input" placeholder="Search city..." autocomplete="off">
+                </div>
+                <button id="location-btn" class="icon-button" title="Use current location">
+                    <span class="material-icons">my_location</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <!-- Loading Spinner -->
+            <div id="loading" class="loading-container hidden">
+                <div class="spinner"></div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error-message" class="error-card hidden">
+                <span class="material-icons">error_outline</span>
+                <p>City not found. Please try again.</p>
+            </div>
+
+            <!-- Weather Display Section -->
+            <section id="weather-display" class="weather-content hidden">
+                <div class="main-card">
+                    <div class="city-info">
+                        <h1 id="city-name">London</h1>
+                        <p id="date-today">Monday, 31 Jan</p>
+                    </div>
+                    <div class="temp-section">
+                        <img id="weather-icon" src="https://openweathermap.org/img/wn/10d@4x.png" alt="Weather Icon">
+                        <div class="temp-val">
+                            <span id="temperature">24</span><span class="unit">°C</span>
+                        </div>
+                        <p id="weather-desc">Partly Cloudy</p>
+                    </div>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <span class="material-icons">water_drop</span>
+                        <div class="detail-info">
+                            <p class="label">Humidity</p>
+                            <p id="humidity" class="value">65%</p>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <span class="material-icons">air</span>
+                        <div class="detail-info">
+                            <p class="label">Wind Speed</p>
+                            <p id="wind-speed" class="value">12 km/h</p>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <span class="material-icons">compress</span>
+                        <div class="detail-info">
+                            <p class="label">Pressure</p>
+                            <p id="pressure" class="value">1012 hPa</p>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <span class="material-icons">visibility</span>
+                        <div class="detail-info">
+                            <p class="label">Visibility</p>
+                            <p id="visibility" class="value">10 km</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
